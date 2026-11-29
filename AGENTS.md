@@ -12,9 +12,9 @@ Booking-calendar service: one pre-defined owner publishes meeting types with dur
 
 ## Layout
 
-- `src/Calendar.WebApi/` — ASP.NET Core backend, **.NET 10** minimal API (`Program.cs`). Currently just `GET / -> "Hello World!"`; the whole API still needs to be built.
-- `src/Calendar.WebApp/` — React 19 + Vite 8 + TypeScript frontend. **Not part of the .slnx solution**; it's a standalone pnpm package.
-- `tests/Calendar.Tests/` — NUnit tests (net10.0). Does not yet reference the WebApi project — add a `ProjectReference` when tests need app code.
+- `src/Calendar.WebApi/` — ASP.NET Core backend, **.NET 10** minimal API. Layout: `Domain/` (entities + pure slot-slicing logic), `Data/` (EF Core `AppDbContext`, SQLite per ADR-0001), `Endpoints/` (one route-mapper file per resource). Owner endpoints are protected by a Bearer token from `Owner:Token` config (ADR-0003; empty config = protection off). Serves the built frontend from `wwwroot` with SPA fallback when present (copy `src/Calendar.WebApp/dist` there for production; not wired into `dotnet build`).
+- `src/Calendar.WebApp/` — React 19 + Vite 8 + TypeScript frontend. **Not part of the .slnx solution**; it's a standalone pnpm package. shadcn/ui (style `base-nova`, Base UI primitives) lives in `src/components/ui/`, managed via the `shadcn` CLI dependency; alias `@/*` -> `src/*` (paths in both `tsconfig.json` and `tsconfig.app.json` — the CLI reads the former). Russian UI, UTC from the API is rendered via `Intl.DateTimeFormat` in the browser timezone (ADR-0002).
+- `tests/Calendar.Tests/` — NUnit tests (net10.0), references the WebApi project: pure `SlotSlicer` unit tests plus API integration tests via `WebApplicationFactory` (each test gets its own SQLite temp file, owner token `test-owner-token`).
 - `Calendar.slnx` — XML solution format (requires a recent .NET SDK; `dotnet build Calendar.slnx` / `dotnet test Calendar.slnx` work).
 
 ## Commands

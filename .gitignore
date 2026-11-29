@@ -144,3 +144,6 @@ x86/
 
 # Built Visual Studio Code Extensions
 *.vsix
+
+# Local SQLite database (ADR-0001)
+src/Calendar.WebApi/calendar.db*

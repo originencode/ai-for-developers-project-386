@@ -20,16 +20,40 @@
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+Требования: .NET SDK 10, Node.js 24 и pnpm (версии закреплены в `mise.toml`/`global.json`; удобнее всего через [mise](https://mise.jdx.dev/): `mise install`).
 
 ```bash
 git clone https://github.com/originencode/ai-for-developers-project-386.git
 cd ai-for-developers-project-386
+mise run setup  # или: pnpm --dir src/Calendar.WebApp install --frozen-lockfile
 ```
+
+Переменные окружения:
+
+- `Owner__Token` (бэкенд) — токен владельца. Если не задан, раздел владельца открыт всем (удобно в dev).
+- `ConnectionStrings__Calendar` (бэкенд) — строка подключения SQLite, по умолчанию `Data Source=calendar.db`.
+- `VITE_API_HOST` (фронтенд, dev) — адрес запущенного бэкенда для прокси `/api/*`, например `http://localhost:5998`. Прописывается в `src/Calendar.WebApp/.env.local`.
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+Разработка — два процесса:
+
+```bash
+dotnet run --project src/Calendar.WebApi          # бэкенд, порт смотрите в выводе
+pnpm --dir src/Calendar.WebApp dev                # фронтенд с прокси /api на VITE_API_HOST
+```
+
+Гостевой сценарий: на главной странице выберите тип встречи, день и свободный слот, укажите имя. Раздел владельца — `/owner` (при заданном `Owner__Token` попросит токен): типы встреч, окна доступности и список предстоящих встреч.
+
+Продакшен — один процесс: соберите фронтенд и скопируйте его в `wwwroot` бэкенда, затем запустите WebApi — он раздаст и статику, и API:
+
+```bash
+pnpm --dir src/Calendar.WebApp build
+Copy-Item -Recurse src/Calendar.WebApp/dist/* src/Calendar.WebApi/wwwroot/
+dotnet run --project src/Calendar.WebApi
+```
+
+Проверки: `dotnet test` — тесты бэкенда, `mise run check` — весь quality gate (линтеры, форматирование, тесты, typecheck фронтенда).
 
 ---
 
