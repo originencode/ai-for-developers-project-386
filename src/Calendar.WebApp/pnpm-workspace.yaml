@@ -1,3 +1,4 @@
 overrides:
   # GHSA-g3hv-75wg-m249 (ReDoS, medium): transitive via shadcn -> ts-morph.
-  minimatch@10: 11.0.1
+  minimatch@10: 11.0.10
+  cross-spawn@7: 7.1.1
