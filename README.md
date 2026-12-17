@@ -18,6 +18,20 @@
 - ASP.NET backend
 - React + Vite + shadcn frontend
 
+## Запуск в Docker
+
+Выполните из корня проекта:
+
+```bash
+docker build -t hexlet-calendar .
+docker run --rm -p 127.0.0.1:8080:8080 -v calendar-data:/data hexlet-calendar
+```
+
+Откройте [календарь](http://localhost:8080) или [раздел владельца](http://localhost:8080/owner).
+ASP.NET Core раздаёт фронтенд и API на одном порту. База SQLite хранится в томе `calendar-data` и сохраняется при пересоздании контейнера.
+
+По умолчанию раздел владельца открыт всем, кто имеет доступ к сервису. Для защиты задайте `Owner__Token` в окружении и добавьте `-e Owner__Token` перед именем образа в команде `docker run`.
+
 ## Установка
 
 Требования: .NET SDK 10, Node.js 24 и pnpm (версии закреплены в `mise.toml`/`global.json`; удобнее всего через [mise](https://mise.jdx.dev/): `mise install`).

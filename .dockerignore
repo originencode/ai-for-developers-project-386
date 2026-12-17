@@ -1,0 +1,15 @@
+*
+!.editorconfig
+!Directory.Build.props
+!global.json
+!src/Calendar.WebApi/
+!src/Calendar.WebApp/
+**/.vs
+**/*.user
+**/.env*
+**/*.db*
+**/bin
+**/obj
+**/wwwroot
+**/node_modules
+**/dist
